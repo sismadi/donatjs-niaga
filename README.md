@@ -6,8 +6,7 @@ Aplikasi transaksi jual dan beli, distribusi barang keluar dan masuk, serta akun
 
 | Berkas | Fungsi |
 |---|---|
-| `index.html` | Kerangka halaman. Memuat kit dari `https://kit.donat.id/` (termasuk `landing`, `gen`, `aksen`) dan dua berkas aplikasi di bawah. |
-| `katalog.js` | Salinan `katalog.js` kit dengan kolom Kegiatan. Setelah kit.donat.id memuat versi yang sama, hapus berkas ini dan arahkan baris `<script>` di `index.html` kembali ke kit. |
+| `index.html` | Kerangka halaman. Memuat semua komponen bersama dari `https://kit.donat.id/` (termasuk `crud`, `katalog`, `beranda`, `landing`, `gen`, `aksen`) dan dua berkas data aplikasi di bawah. |
 | `config.js` | Data konfigurasi saja, tanpa kode: identitas, halaman daftar, kolom hitung, cetak, laporan, beranda, aksen, menu, dan rute. |
 | `niaga.data.js` | Skema tabel dan data contoh. |
 | `INSTRUKSI.md` | Cara memakai dan cara mengembangkan. |
