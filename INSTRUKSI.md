@@ -8,18 +8,19 @@ Dua bagian: **A. Cara memakai** (alur kerja harian) dan **B. Cara mengembangkan*
 
 Menu **Data Master**:
 
-1. **Pelanggan**: kode, nama, telepon, kota.
-2. **Pemasok**: kode, nama, telepon, kota.
-3. **Produk**: kode, nama, kategori, satuan, harga jual. Kolom stok gudang dan toko ikut tampil di halaman ini (diisi lewat menu Lokasi).
-4. **Armada**: plat kendaraan dan nama sopir.
-5. **Diskon**: macam-macam diskon (kode, nama, kelompok Penjualan atau Pembelian, tipe Persen atau Nominal, tarif acuan). Contoh: Diskon Pelanggan Tetap 5%, Diskon Volume 3%, Promo Musiman 10%, Diskon Tunai 2%, Potongan Harga Rp10.000, Diskon Pemasok 5%.
-6. **Kontak**: buku alamat untuk pihak di luar pelanggan, pemasok, dan sopir. Pilih kategori (Karyawan, Bank, Lainnya), lalu isi telepon, email, dan kota. Pelanggan dan pemasok dicatat di menu masing-masing, sopir di Armada.
+1. **Kontak**: satu buku alamat untuk **pelanggan**, **pemasok**, karyawan, bank, dan pihak lain. Isi kode, nama, **kategori** (Pelanggan, Pemasok, Karyawan, Bank, Lainnya), telepon, email, dan kota; chip kategori memudahkan menyaring. Klik satu kontak, lalu **Detail Produk** untuk melihat produk yang terkait dengannya. Kolom Faktur, Pembelian, dan Detail produk menghitung pemakaiannya. Sopir ada di Armada.
+2. **Kategori** produk, **Diskon**, dan **Armada**.
+3. **Diskon**: macam-macam diskon (kode, nama, kelompok Penjualan atau Pembelian, tipe Persen atau Nominal, tarif acuan). Contoh: Diskon Pelanggan Tetap 5%, Diskon Volume 3%, Promo Musiman 10%, Diskon Tunai 2%, Potongan Harga Rp10.000, Diskon Pemasok 5%.
+
+**Produk** dan **Detail Produk** ada di menu **Lokasi** (lihat langkah 2). Pilih pelanggan atau pemasok dari daftar kontak; di keranjang kasir pilihannya sudah disaring menurut kategori, di form lain semua kontak tampil.
 
 Bagan akun ada di **Akuntansi → Akun** (lihat langkah 7).
 
 ### 2. Atur lokasi dan stok
 
-Menu **Lokasi**:
+Menu **Lokasi** (Gudang, Toko, Produk, Detail Produk):
+
+0. **Produk**: kode, nama, kategori, satuan, harga jual. Klik produk lalu **Detail** untuk melihat kontak dan lokasinya. **Detail Produk** mencatat tiap produk dengan kontak (pemasok atau pihak lain) dan lokasinya (gudang atau toko); bisa juga dibuka langsung dari menu dan disaring dengan pilihan Produk atau Kontak.
 
 1. **Gudang** atau **Toko**: tambah lokasi (kode, nama, kota). Daftar menampilkan **Jenis barang** dan **Total stok** tiap lokasi.
 2. Klik satu baris gudang atau toko. Halaman detail terbuka dengan tab daftar barang dan jumlah stok di lokasi itu.
@@ -52,7 +53,21 @@ Menu **Kasir → Katalog Kasir**:
 3. Pilih **Tunai** (isi uang diterima atau pilih Uang pas, kembalian muncul otomatis) atau **QRIS** (minta pembeli memindai, pastikan dana masuk, lalu tekan Sudah dibayar, simpan).
 4. Setelah berhasil, tekan **Cetak Struk Kasir** bila perlu, atau **Transaksi baru**.
 
-Transaksi tersimpan di **Kasir → Penjualan Kasir** dengan nomor `KS-001/2026` dan status `Selesai`. Omzetnya muncul sebagai KPI **Omzet Kasir** di dashboard dan dilaporkan di **Laporan → Penjualan Kasir per Bulan**; angka ini tidak termasuk dalam Total Penjualan faktur. Kategori dikelola di **Data Master → Kategori**, dan kategori setiap produk diatur di **Data Master → Produk**. Untuk menampilkan gambar QRIS, isi `appInfo.qris` di `config.js` dengan alamat berkas gambar.
+Transaksi tersimpan di **Kasir → Kegiatan Kasir** dengan nomor `KS-001/2026` dan status `Selesai`. Omzetnya muncul sebagai KPI **Omzet Kasir** di dashboard dan dilaporkan di **Laporan → Kegiatan Kasir per Bulan**; angka ini tidak termasuk dalam Total Penjualan faktur. Kategori dikelola di **Data Master → Kategori**, dan kategori setiap produk diatur di **Data Master → Produk**. Untuk menampilkan gambar QRIS, isi `appInfo.qris` di `config.js` dengan alamat berkas gambar.
+
+**Kolom Kegiatan.** Di bagian atas keranjang ada pilihan kegiatan. Isi keranjang yang sama bisa disimpan sebagai:
+
+| Kegiatan | Disimpan ke | Isian di keranjang | Catatan |
+|---|---|---|---|
+| Kasir | Kegiatan Kasir (`KS-`) | Tunai atau QRIS | seperti di atas |
+| Jual | Transaksi → Jual (`FK-`), status `Draft` | pelanggan, gudang, distribusi, alamat | harga = harga produk |
+| Beli | Transaksi → Beli (`PB-`), status `Draft` | pemasok, gudang | harga beli bisa diubah di keranjang |
+| Keluar | Distribusi → Keluar (`SJ-`), status `Disiapkan` | penjualan, armada, tujuan | tanpa harga |
+| Masuk | Distribusi → Masuk (`TM-`), status `Dalam Perjalanan` | pembelian, gudang | tanpa harga |
+| Retur | Transaksi → Retur (`RT-`), status `Draft` | jenis (Retur Jual atau Retur Beli), rujukan, gudang, alasan | harga bisa diubah |
+| Mutasi | Distribusi → Mutasi (`MT-`), status `Draft` | dari gudang, lalu ke gudang atau ke toko (salah satu) | tanpa harga |
+
+Setelah tersimpan, tombol **Buka daftar** membuka halaman kegiatan itu dan tombol cetak membuat dokumennya (Faktur, Pesanan Pembelian, Surat Jalan, Bukti Penerimaan, Bukti Retur, Bukti Mutasi). Alamat `?katalog/katalog/beli` membuka katalog dengan kegiatan Beli terpilih. Kegiatan lain ditambah di `appKatalog.kegiatan` (`config.js`); format ada di kepala `katalog.js`.
 
 Kasir tidak membuat piutang atau surat jalan, tidak mengurangi stok, dan tidak membuat jurnal. Keranjang kasir yang belum dibayar hilang bila halaman dimuat ulang. Untuk penjualan ke pelanggan dengan piutang atau pengiriman, pakai **Transaksi → Jual**.
 
@@ -142,7 +157,7 @@ Menu **Laporan** (laporan akuntansi ada di menu Akuntansi: **Jurnal per Status**
 - **Penjualan per Pelanggan**: total, dibayar, dan piutang tiap pelanggan.
 - **Pembelian per Pemasok**: total, dibayar, dan utang tiap pemasok.
 - **Stok per Gudang**: jenis barang dan stok per gudang.
-- **Penjualan Kasir per Bulan**: transaksi dan omzet penjualan tunai di kasir per bulan; chip memilih metode bayar.
+- **Kegiatan Kasir per Bulan**: jumlah kegiatan kasir per bulan; chip memilih kegiatan, Total hanya terisi untuk kegiatan Kasir.
 - **Penjualan per Distribusi**: jumlah faktur, total, dibayar, dan piutang per pilihan distribusi; chip memilih status.
 - **Pembayaran per Metode**: jumlah pembayaran dan total rupiah per metode bayar faktur.
 - **Diskon Penjualan per Jenis** dan **Diskon Pembelian per Jenis**: jumlah pemakaian dan total rupiah tiap jenis diskon.
@@ -163,7 +178,7 @@ Urutan dan tempatnya:
 
 ### Menambah submenu ke grup menu
 
-Grup (Lokasi, Transaksi, Distribusi, Akuntansi, Laporan) adalah entri `nav` dengan `parent_id: 0`, `url: ""`, dan `slot`. Submenu adalah entri dengan `parent_id` berisi `id` grup itu. Contoh menambah submenu "Retur" ke Transaksi: salin satu submenu Transaksi, beri `id` baru, `parent_id` = `id` Transaksi, dan `url` rute baru.
+Grup (Lokasi, Transaksi, Distribusi, Akuntansi, Laporan) adalah entri `nav` dengan `parent_id: 0`, `url: ""`, dan `slot`. Submenu adalah entri dengan `parent_id` berisi `id` grup itu. Retur (Transaksi) dan Mutasi (Distribusi) sudah ditambahkan dengan cara ini. Contoh submenu baru: salin satu submenu Transaksi, beri `id` baru, `parent_id` = `id` Transaksi, dan `url` rute baru.
 
 ### Menambah tab rincian di halaman detail
 
