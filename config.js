@@ -142,6 +142,8 @@ var appBeranda = {
   "hero": {"layout": "foto", "gen": "niaga/0/scene", "gelap": 0.6, "tinggi": 460, "tinggiPonsel": 560},
   "gerak": {"hero": "geser", "kartu": "angkat"},
   "ikonOpasitas": 0.12, "logo": "donat", "detik": 7,
+   "tanpaIkon": ["Jumlah Pelanggan","Omzet Kasir","Jumlah Faktur","Total Penjualan"],
+
   "slides": [
     {"kelas":"v0","gen":"niaga/1/scene","art":"cart","judul":"Niaga","teks":"Jual, kirim, dan catat pembukuan dari satu aplikasi.","tombol":[["Buka Dashboard","dashboard"],["Jual","m_penjualan-m_penjualan"],["Beli","m_pembelian-m_pembelian"]]},
     {"kelas":"v1","gen":"niaga/2/scene","art":"process","pill":"Distribusi","judul":"Dari faktur sampai barang tiba","teks":"Barang keluar lewat surat jalan, barang masuk lewat penerimaan. Saat ini {tunggu} faktur belum difakturkan.","tombol":[["Keluar","m_pengiriman-m_pengiriman"],["Masuk","m_penerimaan-m_penerimaan"]]},
