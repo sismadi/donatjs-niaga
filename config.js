@@ -122,13 +122,13 @@ var appKatalog = {
   "catat": {"kegiatan":"kegiatan","ringkasan":"ringkasan"},
   "keranjang": {"induk":"kasir","item":"kasir_item","metode":["Tunai","QRIS"],"status":"Selesai","awalan":"KS-","nama":"Pelanggan umum","cetak":"strukkasir"},
   "kegiatan": [
-    {"nama":"Kasir","bayar":true,"modul":"m_kasir"},
-    {"nama":"Jual","induk":"penjualan","item":"penjualan_item","awalan":"FK-","status":"Draft","harga":true,"isi":{"distribusi":"Ambil di Toko"},"form":["pelanggan_id","gudang_id","distribusi","alamat"],"saring":{"pelanggan_id":{"kategori":"Pelanggan"}},"modul":"m_penjualan","cetak":"faktur"},
-    {"nama":"Beli","induk":"pembelian","item":"pembelian_item","awalan":"PB-","status":"Draft","harga":"edit","form":["pemasok_id","gudang_id"],"saring":{"pemasok_id":{"kategori":"Pemasok"}},"modul":"m_pembelian","cetak":"po"},
-    {"nama":"Keluar","induk":"pengiriman","item":"pengiriman_item","awalan":"SJ-","status":"Disiapkan","harga":false,"form":["penjualan_id","armada_id","tujuan"],"modul":"m_pengiriman","cetak":"suratjalan"},
-    {"nama":"Masuk","induk":"penerimaan","item":"penerimaan_item","awalan":"TM-","status":"Dalam Perjalanan","harga":false,"form":["pembelian_id","gudang_id"],"modul":"m_penerimaan","cetak":"terima"},
-    {"nama":"Retur","induk":"retur","item":"retur_item","awalan":"RT-","status":"Draft","harga":"edit","form":["jenis","rujukan","gudang_id","alasan"],"modul":"m_retur","cetak":"retur"},
-    {"nama":"Mutasi","induk":"mutasi","item":"mutasi_item","awalan":"MT-","status":"Draft","harga":false,"form":["dari_id","ke_gudang_id","ke_toko_id"],"opsional":["ke_gudang_id","ke_toko_id"],"satu":["ke_gudang_id","ke_toko_id"],"modul":"m_mutasi","cetak":"mutasi"}
+    {"nama":"Kasir","ikon":"uang","bayar":true,"modul":"m_kasir"},
+    {"nama":"Jual","ikon":"struk","induk":"penjualan","item":"penjualan_item","awalan":"FK-","status":"Draft","harga":true,"isi":{"distribusi":"Ambil di Toko"},"form":["pelanggan_id","gudang_id","distribusi","alamat"],"saring":{"pelanggan_id":{"kategori":"Pelanggan"}},"modul":"m_penjualan","cetak":"faktur"},
+    {"nama":"Beli","ikon":"cart","induk":"pembelian","item":"pembelian_item","awalan":"PB-","status":"Draft","harga":"edit","form":["pemasok_id","gudang_id"],"saring":{"pemasok_id":{"kategori":"Pemasok"}},"modul":"m_pembelian","cetak":"po"},
+    {"nama":"Keluar","ikon":"upload","induk":"pengiriman","item":"pengiriman_item","awalan":"SJ-","status":"Disiapkan","harga":false,"form":["penjualan_id","armada_id","tujuan"],"modul":"m_pengiriman","cetak":"suratjalan"},
+    {"nama":"Masuk","ikon":"download","induk":"penerimaan","item":"penerimaan_item","awalan":"TM-","status":"Dalam Perjalanan","harga":false,"form":["pembelian_id","gudang_id"],"modul":"m_penerimaan","cetak":"terima"},
+    {"nama":"Retur","ikon":"prev","induk":"retur","item":"retur_item","awalan":"RT-","status":"Draft","harga":"edit","form":["jenis","rujukan","gudang_id","alasan"],"modul":"m_retur","cetak":"retur"},
+    {"nama":"Mutasi","ikon":"house","induk":"mutasi","item":"mutasi_item","awalan":"MT-","status":"Draft","harga":false,"form":["dari_id","ke_gudang_id","ke_toko_id"],"opsional":["ke_gudang_id","ke_toko_id"],"satu":["ke_gudang_id","ke_toko_id"],"modul":"m_mutasi","cetak":"mutasi"}
   ]
 };
 
