@@ -148,16 +148,16 @@ var appBeranda = {
     {"kelas":"v2","gen":"niaga/3/scene","art":"laporan","pill":"Akuntansi","judul":"Pembukuan yang rapi","teks":"{akun} akun dan {jurnal} jurnal. Piutang dan laporan dibaca dari data yang sama.","tombol":[["Jurnal","m_jurnal-m_jurnal"],["Penjualan per Pelanggan","lap-pelanggan"]]}
   ],
   "kpi": [
-    {"nama":"Jumlah Pelanggan","icon":"person","tb":"kontak","saring":{"kategori":"Pelanggan"}},
-    {"nama":"Omzet Kasir","icon":"database","tb":"kasir","jumlah":"#total_ks"},
-    {"nama":"Jumlah Faktur","icon":"struk","tb":"penjualan"},
-    {"nama":"Total Penjualan","icon":"koin","tb":"penjualan","jumlah":"#total"}
+    {"nama":"Jumlah Pelanggan","icon":"person","tb":"kontak","saring":{"kategori":"Pelanggan"},"ikonTampil":false},
+    {"nama":"Omzet Kasir","icon":"database","tb":"kasir","jumlah":"#total_ks","ikonTampil":false},
+    {"nama":"Jumlah Faktur","icon":"struk","tb":"penjualan","ikonTampil":false},
+    {"nama":"Total Penjualan","icon":"koin","tb":"penjualan","jumlah":"#total","ikonTampil":false}
   ],
   "kpi2": [
-    {"nama":"Belum Difakturkan","icon":"bel","tunggu":1},
-    {"nama":"Piutang Berjalan","icon":"uang","tb":"penjualan","jumlah":"#piutang","saring":{"status":"Faktur"}},
-    {"nama":"Utang Berjalan","icon":"dompet","tb":"pembelian","jumlah":"#utang","saring":{"status":"Dipesan"}},
-    {"nama":"Sedang Dikirim","icon":"process","tb":"pengiriman","saring":{"status":"Dikirim"}}
+    {"nama":"Belum Difakturkan","icon":"bel","tunggu":1,"ikonTampil":false},
+    {"nama":"Piutang Berjalan","icon":"uang","tb":"penjualan","jumlah":"#piutang","saring":{"status":"Faktur"},"ikonTampil":false},
+    {"nama":"Utang Berjalan","icon":"dompet","tb":"pembelian","jumlah":"#utang","saring":{"status":"Dipesan"},"ikonTampil":false},
+    {"nama":"Sedang Dikirim","icon":"process","tb":"pengiriman","saring":{"status":"Dikirim"},"ikonTampil":false}
   ],
   "bar": {"judul":"Penjualan per Pelanggan (Rp ribu)","tb":"penjualan","per":"pelanggan_id","jumlah":"#total","bagi":1000,"satuan":"ribu"},
   "terbaru": {"tb":"penjualan","tgl":"tgl","kolom":["tgl","nomor","pelanggan_id","#total"]},
