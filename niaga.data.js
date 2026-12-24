@@ -6,9 +6,14 @@
 //         distribusi: pengiriman (keluar) <- pengiriman_item; penerimaan (masuk) -> pembelian, gudang, <- penerimaan_item.
 //         retur: retur (jual atau beli) <- retur_item. mutasi: perpindahan barang dari gudang ke gudang atau toko <- mutasi_item.
 //         lokasi: gudang <- stok_gudang (-> produk), toko <- stok_toko (-> produk); stok tampil sebagai tab di halaman gudang dan toko.
-var datasetVersi = "2026-12-20p";
+var datasetVersi = "2026-12-24k";
 
 var dataset = {
+  // akun login; sandi demo ada di config.js (appAkses.akunDemo)
+  pengguna: _T("nama|email|peran:option:pelanggan,petugas,admin", [
+    ["Admin Niaga", "admin@contoh.id", "admin"],
+    ["Petugas Toko", "petugas@contoh.id", "petugas"],
+    ["Toko Makmur", "pelanggan@contoh.id", "pelanggan"]]),
   // master
   // macam-macam diskon (acuan): Persen = tarif dalam persen, Nominal = potongan rupiah. Nilai rupiah yang dipakai diisi di tab diskon pada faktur atau pembelian.
   jenis_diskon: _T("kode|nama|kelompok:option:Penjualan,Pembelian|tipe:option:Persen,Nominal|nilai:number|keterangan|status:option:Aktif,Nonaktif", [
@@ -20,13 +25,13 @@ var dataset = {
     ["DSK6", "Diskon Pemasok", "Pembelian", "Persen", 5, "Potongan harga dari pemasok", "Aktif"],
     ["DSK7", "Diskon Tunai Pembelian", "Pembelian", "Persen", 2, "Bayar lebih cepat dari jatuh tempo", "Aktif"]]),
   // kontak: satu buku alamat untuk pelanggan, pemasok, karyawan, bank, dan pihak lain (kategori). Sopir ada di armada.
-  kontak: _T("kode|nama|kategori:option:Pelanggan,Pemasok,Karyawan,Bank,Lainnya|telepon|email|kota|status:option:Aktif,Nonaktif", [
-    ["PLG1", "Toko Makmur", "Pelanggan", "0812-0000-2001", "", "Bandung", "Aktif"],
-    ["PLG2", "CV Sinar Jaya", "Pelanggan", "0812-0000-2002", "", "Cimahi", "Aktif"],
-    ["PMS1", "PT Sumber Pangan", "Pemasok", "0812-0000-3001", "", "Bandung", "Aktif"],
-    ["PMS2", "CV Tani Makmur", "Pemasok", "0812-0000-3002", "", "Garut", "Aktif"],
-    ["KTK1", "Nama Petugas", "Karyawan", "0812-0000-1001", "niaga@example.com", "Bandung", "Aktif"],
-    ["KTK2", "Bank Contoh", "Bank", "022-0000-5001", "cs@bankcontoh.example.com", "Bandung", "Aktif"]]),
+  kontak: _T("kode|nama|kategori:option:Pelanggan,Pemasok,Karyawan,Bank,Lainnya|telepon|email|kota|status:option:Aktif,Nonaktif|pengguna_id:ref:pengguna", [
+    ["PLG1", "Toko Makmur", "Pelanggan", "0812-0000-2001", "", "Bandung", "Aktif", 3],
+    ["PLG2", "CV Sinar Jaya", "Pelanggan", "0812-0000-2002", "", "Cimahi", "Aktif", ""],
+    ["PMS1", "PT Sumber Pangan", "Pemasok", "0812-0000-3001", "", "Bandung", "Aktif", ""],
+    ["PMS2", "CV Tani Makmur", "Pemasok", "0812-0000-3002", "", "Garut", "Aktif", ""],
+    ["KTK1", "Nama Petugas", "Karyawan", "0812-0000-1001", "niaga@example.com", "Bandung", "Aktif", ""],
+    ["KTK2", "Bank Contoh", "Bank", "022-0000-5001", "cs@bankcontoh.example.com", "Bandung", "Aktif", ""]]),
   // kategori produk: dipakai chip di katalog kasir dan kolom kategori produk
   kategori: _T("kode|nama|status:option:Aktif,Nonaktif", [
     ["K01", "Sembako", "Aktif"], ["K02", "Minuman", "Aktif"], ["K03", "Makanan", "Aktif"],
@@ -145,5 +150,11 @@ var dataset = {
     [1, 1, 680000, 0], [1, 2, 0, 680000], [2, 2, 180000, 0], [2, 3, 0, 190000], [2, 8, 10000, 0],
     [3, 4, 1900000, 0], [3, 5, 0, 1900000],
     [4, 1, 5000000, 0], [4, 6, 0, 5000000],
-    [5, 7, 400000, 0], [5, 1, 0, 400000]], "Baris jurnal")
+    [5, 7, 400000, 0], [5, 1, 0, 400000]], "Baris jurnal"),
+  unduhan: {"tipe": [{"id": "id", "nama": "hidden", "arr": "", "info": "", "perlu": "0"}, {"id": "nama", "nama": "text", "arr": "", "info": "", "perlu": "1"}, {"id": "jenis", "nama": "option", "arr": "Template,Panduan", "info": "", "perlu": "0"}, {"id": "berkas", "nama": "text", "arr": "", "info": "", "perlu": "1"}, {"id": "keterangan", "nama": "textarea", "arr": "", "info": "", "perlu": "0"}], "data": [
+    {"id": 1, "nama": "Panduan Admin", "jenis": "Panduan", "berkas": "unduhan/panduan-admin.html", "keterangan": "Akun, data master, akuntansi, dan laporan."},
+    {"id": 2, "nama": "Panduan Petugas", "jenis": "Panduan", "berkas": "unduhan/panduan-petugas.html", "keterangan": "Kasir, jual, beli, dan distribusi."},
+    {"id": 3, "nama": "Panduan Pelanggan", "jenis": "Panduan", "berkas": "unduhan/panduan-pelanggan.html", "keterangan": "Masuk dan melihat faktur sendiri."},
+    {"id": 4, "nama": "Templat Daftar Produk", "jenis": "Template", "berkas": "unduhan/templat-produk.csv", "keterangan": "CSV untuk menyusun daftar produk."}
+  ]}
 };

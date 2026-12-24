@@ -9,24 +9,92 @@ var appInfo = {
   "organisasi": "Usaha Niaga Contoh",
   "deskripsi": "Transaksi jual (dengan pilihan distribusi) dan beli, pembayaran, kasir untuk penjualan tunai di tempat (Tunai atau QRIS), distribusi barang keluar dan masuk, stok per gudang dan toko, dan jurnal akuntansi. Jurnal diisi manual; stok belum berkurang otomatis.",
   "prefix": "niaga",
+  "login": true,
   "qris": "",
   "kop": {
     "logo": "",
     "kota": "Bandung",
     "alamat": ["Jl. Contoh No. 1, Bandung", "Telp 022-0000-0000 | niaga@example.com"]
   },
-  "profil": {
-    "nama": "Nama Petugas",
-    "jabatan": "Admin Penjualan",
-    "peran": "Administrator",
-    "unit": "Usaha Niaga Contoh",
-    "email": "niaga@example.com",
-    "telepon": "0812-0000-0000",
-    "bio": "Ganti isi profil ini di config.js (appInfo.profil)."
+  "profil": {"nama": "Tamu", "jabatan": "", "peran": "Tamu", "unit": "Usaha Niaga Contoh", "email": "", "telepon": "", "bio": ""}
+};
+
+var appAkses = {
+ "tb": "pengguna",
+ "email": "email",
+ "peran": "peran",
+ "bawaan": "pelanggan",
+ "admin": "admin",
+ "akunDemo": [
+  {
+   "peran": "admin",
+   "nama": "Admin Niaga",
+   "email": "admin@contoh.id",
+   "password": "demo1234"
+  },
+  {
+   "peran": "petugas",
+   "nama": "Petugas Toko",
+   "email": "petugas@contoh.id",
+   "password": "demo1234"
+  },
+  {
+   "peran": "pelanggan",
+   "nama": "Toko Makmur",
+   "email": "pelanggan@contoh.id",
+   "password": "demo1234"
   }
+ ],
+ "bebas": [
+  "beranda/beranda",
+  "m_unduhan/m_unduhan"
+ ],
+ "aturan": {
+  "admin": {
+   "menu": "*"
+  },
+  "petugas": {
+   "menu": [
+    "beranda",
+    "dashboard",
+    "profil",
+    "katalog-katalog",
+    "m_kasir-m_kasir",
+    "m_kontak-m_kontak",
+    "m_kategori-m_kategori",
+    "m_produk-m_produk",
+    "m_produkdetail-m_produkdetail",
+    "m_gudang-m_gudang",
+    "m_toko-m_toko",
+    "m_armada-m_armada",
+    "m_penjualan-m_penjualan",
+    "m_pembelian-m_pembelian",
+    "m_retur-m_retur",
+    "m_pembayaran-m_pembayaran",
+    "m_pengiriman-m_pengiriman",
+    "m_penerimaan-m_penerimaan",
+    "m_mutasi-m_mutasi",
+    "m_unduhan-m_unduhan"
+   ]
+  },
+  "pelanggan": {
+   "menu": [
+    "beranda",
+    "dashboard",
+    "profil",
+    "m_penjualan-m_penjualan",
+    "m_unduhan-m_unduhan"
+   ],
+   "lihat": {
+    "penjualan": "pelanggan_id.pengguna_id"
+   }
+  }
+ }
 };
 
 var appModul = {
+  "m_pengguna": {"tb":"pengguna","judul":"Pengguna","sub":"Akun dan peran","cols":["nama","email","peran"]},
+  "m_unduhan": {"tb":"unduhan","judul":"Unduhan","sub":"Panduan dan templat","cols":["nama","jenis","berkas","keterangan"],"kartu":{"berkas":"berkas","teks":"keterangan","kelompok":"jenis","kelola":["admin"]}},
   "m_jenisdiskon": {"tb":"jenis_diskon","judul":"Diskon","sub":"Macam-macam diskon. Tarif adalah acuan; rupiah diskon diisi di tab diskon pada faktur atau pembelian","cols":["kode","nama","kelompok","tipe","nilai","status","#n_diskon_jual_jenis","#n_diskon_beli_jenis"]},
   "m_kontak": {"tb":"kontak","judul":"Kontak","sub":"Buku alamat pelanggan, pemasok, karyawan, bank, dan pihak lain; chip memilih kategori. Klik kontak lalu Detail Produk untuk melihat produknya","cols":["kode","nama","kategori","telepon","kota","status","#n_penjualan_kontak","#n_pembelian_kontak","#n_detail_kontak"],"taut":[{"t":"Detail Produk","modul":"m_produkdetail","kolom":"kontak_id"}]},
   "m_kategori": {"tb":"kategori","judul":"Kategori","sub":"Kelompok produk"},
@@ -122,19 +190,20 @@ var appKatalog = {
   "catat": {"kegiatan":"kegiatan","ringkasan":"ringkasan"},
   "keranjang": {"induk":"kasir","item":"kasir_item","metode":["Tunai","QRIS"],"status":"Selesai","awalan":"KS-","nama":"Pelanggan umum","cetak":"strukkasir"},
   "kegiatan": [
-    {"nama":"Kasir","ikon":"uang","bayar":true,"modul":"m_kasir"},
-    {"nama":"Jual","ikon":"struk","induk":"penjualan","item":"penjualan_item","awalan":"FK-","status":"Draft","harga":true,"isi":{"distribusi":"Ambil di Toko"},"form":["pelanggan_id","gudang_id","distribusi","alamat"],"saring":{"pelanggan_id":{"kategori":"Pelanggan"}},"modul":"m_penjualan","cetak":"faktur"},
-    {"nama":"Beli","ikon":"cart","induk":"pembelian","item":"pembelian_item","awalan":"PB-","status":"Draft","harga":"edit","form":["pemasok_id","gudang_id"],"saring":{"pemasok_id":{"kategori":"Pemasok"}},"modul":"m_pembelian","cetak":"po"},
-    {"nama":"Keluar","ikon":"upload","induk":"pengiriman","item":"pengiriman_item","awalan":"SJ-","status":"Disiapkan","harga":false,"form":["penjualan_id","armada_id","tujuan"],"modul":"m_pengiriman","cetak":"suratjalan"},
-    {"nama":"Masuk","ikon":"download","induk":"penerimaan","item":"penerimaan_item","awalan":"TM-","status":"Dalam Perjalanan","harga":false,"form":["pembelian_id","gudang_id"],"modul":"m_penerimaan","cetak":"terima"},
-    {"nama":"Retur","ikon":"prev","induk":"retur","item":"retur_item","awalan":"RT-","status":"Draft","harga":"edit","form":["jenis","rujukan","gudang_id","alasan"],"modul":"m_retur","cetak":"retur"},
-    {"nama":"Mutasi","ikon":"house","induk":"mutasi","item":"mutasi_item","awalan":"MT-","status":"Draft","harga":false,"form":["dari_id","ke_gudang_id","ke_toko_id"],"opsional":["ke_gudang_id","ke_toko_id"],"satu":["ke_gudang_id","ke_toko_id"],"modul":"m_mutasi","cetak":"mutasi"}
+    {"nama":"Kasir","bayar":true,"modul":"m_kasir"},
+    {"nama":"Jual","induk":"penjualan","item":"penjualan_item","awalan":"FK-","status":"Draft","harga":true,"isi":{"distribusi":"Ambil di Toko"},"form":["pelanggan_id","gudang_id","distribusi","alamat"],"saring":{"pelanggan_id":{"kategori":"Pelanggan"}},"modul":"m_penjualan","cetak":"faktur"},
+    {"nama":"Beli","induk":"pembelian","item":"pembelian_item","awalan":"PB-","status":"Draft","harga":"edit","form":["pemasok_id","gudang_id"],"saring":{"pemasok_id":{"kategori":"Pemasok"}},"modul":"m_pembelian","cetak":"po"},
+    {"nama":"Keluar","induk":"pengiriman","item":"pengiriman_item","awalan":"SJ-","status":"Disiapkan","harga":false,"form":["penjualan_id","armada_id","tujuan"],"modul":"m_pengiriman","cetak":"suratjalan"},
+    {"nama":"Masuk","induk":"penerimaan","item":"penerimaan_item","awalan":"TM-","status":"Dalam Perjalanan","harga":false,"form":["pembelian_id","gudang_id"],"modul":"m_penerimaan","cetak":"terima"},
+    {"nama":"Retur","induk":"retur","item":"retur_item","awalan":"RT-","status":"Draft","harga":"edit","form":["jenis","rujukan","gudang_id","alasan"],"modul":"m_retur","cetak":"retur"},
+    {"nama":"Mutasi","induk":"mutasi","item":"mutasi_item","awalan":"MT-","status":"Draft","harga":false,"form":["dari_id","ke_gudang_id","ke_toko_id"],"opsional":["ke_gudang_id","ke_toko_id"],"satu":["ke_gudang_id","ke_toko_id"],"modul":"m_mutasi","cetak":"mutasi"}
   ]
 };
 
 var appBeranda = {
   "istilah": "Faktur",
   "tunggu": "Draft",
+  "peran": {"tamu": {"slides": [{"kelas": "v0", "gen": "niaga/1/scene", "art": "cart", "judul": "Niaga", "teks": "Masuk untuk memakai aplikasi, atau lihat panduan di Unduhan.", "tombol": [["Unduhan", "m_unduhan-m_unduhan"]]}], "kpi": [{"nama": "Produk", "icon": "cart", "tb": "produk"}]}, "pelanggan": {"slides": [{"kelas": "v0", "gen": "niaga/1/scene", "art": "cart", "judul": "Faktur Anda", "teks": "Lihat faktur dan unduh panduan.", "tombol": [["Faktur", "m_penjualan-m_penjualan"], ["Unduhan", "m_unduhan-m_unduhan"]]}], "kpi": [{"nama": "Jumlah Faktur", "icon": "struk", "tb": "penjualan"}, {"nama": "Total Pembelian", "icon": "koin", "tb": "penjualan", "jumlah": "#total"}, {"nama": "Belum Dibayar", "icon": "uang", "tb": "penjualan", "jumlah": "#piutang", "saring": {"status": "Faktur"}}], "kpi2": [], "bar": {"judul": "Nilai per Faktur (Rp ribu)", "tb": "penjualan", "per": "nomor", "jumlah": "#total", "bagi": 1000, "satuan": "ribu"}}, "petugas": {"slides": [{"kelas": "v0", "gen": "niaga/1/scene", "art": "cart", "judul": "Ruang petugas", "teks": "Layani kasir, penjualan, dan distribusi.", "tombol": [["Kasir", "katalog-katalog"], ["Jual", "m_penjualan-m_penjualan"]]}]}},
   "tungguTeks": "belum difakturkan",
   /* Kunci landing (dibaca landing.js lewat beranda.js): tema, hero, gerak, ikon*, logo, detik, slides.
      hero.gen dan slides[].gen = ilustrasi gen.js "slug/varian/mode" (slug niche = niaga). */
@@ -142,24 +211,22 @@ var appBeranda = {
   "hero": {"layout": "foto", "gen": "niaga/0/scene", "gelap": 0.6, "tinggi": 460, "tinggiPonsel": 560},
   "gerak": {"hero": "geser", "kartu": "angkat"},
   "ikonOpasitas": 0.12, "logo": "donat", "detik": 7,
-   "tanpaIkon": ["Jumlah Pelanggan","Omzet Kasir","Jumlah Faktur","Total Penjualan"],
-
   "slides": [
     {"kelas":"v0","gen":"niaga/1/scene","art":"cart","judul":"Niaga","teks":"Jual, kirim, dan catat pembukuan dari satu aplikasi.","tombol":[["Buka Dashboard","dashboard"],["Jual","m_penjualan-m_penjualan"],["Beli","m_pembelian-m_pembelian"]]},
     {"kelas":"v1","gen":"niaga/2/scene","art":"process","pill":"Distribusi","judul":"Dari faktur sampai barang tiba","teks":"Barang keluar lewat surat jalan, barang masuk lewat penerimaan. Saat ini {tunggu} faktur belum difakturkan.","tombol":[["Keluar","m_pengiriman-m_pengiriman"],["Masuk","m_penerimaan-m_penerimaan"]]},
     {"kelas":"v2","gen":"niaga/3/scene","art":"laporan","pill":"Akuntansi","judul":"Pembukuan yang rapi","teks":"{akun} akun dan {jurnal} jurnal. Piutang dan laporan dibaca dari data yang sama.","tombol":[["Jurnal","m_jurnal-m_jurnal"],["Penjualan per Pelanggan","lap-pelanggan"]]}
   ],
   "kpi": [
-    {"nama":"Jumlah Pelanggan","icon":"person","tb":"kontak","saring":{"kategori":"Pelanggan"},"ikonTampil":false},
-    {"nama":"Omzet Kasir","icon":"database","tb":"kasir","jumlah":"#total_ks","ikonTampil":false},
-    {"nama":"Jumlah Faktur","icon":"struk","tb":"penjualan","ikonTampil":false},
-    {"nama":"Total Penjualan","icon":"koin","tb":"penjualan","jumlah":"#total","ikonTampil":false}
+    {"nama":"Jumlah Pelanggan","icon":"person","tb":"kontak","saring":{"kategori":"Pelanggan"}},
+    {"nama":"Omzet Kasir","icon":"database","tb":"kasir","jumlah":"#total_ks"},
+    {"nama":"Jumlah Faktur","icon":"struk","tb":"penjualan"},
+    {"nama":"Total Penjualan","icon":"koin","tb":"penjualan","jumlah":"#total"}
   ],
   "kpi2": [
-    {"nama":"Belum Difakturkan","icon":"bel","tunggu":1,"ikonTampil":false},
-    {"nama":"Piutang Berjalan","icon":"uang","tb":"penjualan","jumlah":"#piutang","saring":{"status":"Faktur"},"ikonTampil":false},
-    {"nama":"Utang Berjalan","icon":"dompet","tb":"pembelian","jumlah":"#utang","saring":{"status":"Dipesan"},"ikonTampil":false},
-    {"nama":"Sedang Dikirim","icon":"process","tb":"pengiriman","saring":{"status":"Dikirim"},"ikonTampil":false}
+    {"nama":"Belum Difakturkan","icon":"bel","tunggu":1},
+    {"nama":"Piutang Berjalan","icon":"uang","tb":"penjualan","jumlah":"#piutang","saring":{"status":"Faktur"}},
+    {"nama":"Utang Berjalan","icon":"dompet","tb":"pembelian","jumlah":"#utang","saring":{"status":"Dipesan"}},
+    {"nama":"Sedang Dikirim","icon":"process","tb":"pengiriman","saring":{"status":"Dikirim"}}
   ],
   "bar": {"judul":"Penjualan per Pelanggan (Rp ribu)","tb":"penjualan","per":"pelanggan_id","jumlah":"#total","bagi":1000,"satuan":"ribu"},
   "terbaru": {"tb":"penjualan","tgl":"tgl","kolom":["tgl","nomor","pelanggan_id","#total"]},
@@ -196,7 +263,7 @@ var appAksen = {
 appAksen.warna = appAksenPalet[appBeranda.tema.palet] || {};
 
 var menuData = {
-  "rute": { "beranda": "beranda/beranda/1", "dashboard": "beranda/dashboard/1", "profil": "beranda/profil/1", "m_kontak-m_kontak": "m_kontak/m_kontak/1", "m_jenisdiskon-m_jenisdiskon": "m_jenisdiskon/m_jenisdiskon/1", "katalog-katalog": "katalog/katalog/1", "m_kasir-m_kasir": "m_kasir/m_kasir/1", "m_kategori-m_kategori": "m_kategori/m_kategori/1", "m_pembayaran-m_pembayaran": "m_pembayaran/m_pembayaran/1", "m_produk-m_produk": "m_produk/m_produk/1", "m_produkdetail-m_produkdetail": "m_produkdetail/m_produkdetail/1", "m_armada-m_armada": "m_armada/m_armada/1", "m_akun-m_akun": "m_akun/m_akun/1", "m_gudang-m_gudang": "m_gudang/m_gudang/1", "m_toko-m_toko": "m_toko/m_toko/1", "m_penjualan-m_penjualan": "m_penjualan/m_penjualan/1", "m_pembelian-m_pembelian": "m_pembelian/m_pembelian/1", "m_pengiriman-m_pengiriman": "m_pengiriman/m_pengiriman/1", "m_penerimaan-m_penerimaan": "m_penerimaan/m_penerimaan/1", "m_retur-m_retur": "m_retur/m_retur/1", "m_mutasi-m_mutasi": "m_mutasi/m_mutasi/1", "m_jurnal-m_jurnal": "m_jurnal/m_jurnal/1", "lap-bulanan": "lap/bulanan/semua", "lap-pelanggan": "lap/pelanggan/semua", "lap-pembelian": "lap/pembelian/semua", "lap-stok": "lap/stok/1", "lap-jurnal": "lap/jurnal/1", "lap-nersal": "lap/nersal/semua", "lap-jenisakun": "lap/jenisakun/1", "lap-diskonjual": "lap/diskonjual/1", "lap-diskonbeli": "lap/diskonbeli/1", "lap-metodebayar": "lap/metodebayar/1", "lap-distribusi": "lap/distribusi/semua", "lap-kasirbulan": "lap/kasirbulan/semua" },
+  "rute": { "beranda": "beranda/beranda/1", "dashboard": "beranda/dashboard/1", "profil": "beranda/profil/1", "m_kontak-m_kontak": "m_kontak/m_kontak/1", "m_pengguna-m_pengguna": "m_pengguna/m_pengguna/1", "m_unduhan-m_unduhan": "m_unduhan/m_unduhan/1", "m_jenisdiskon-m_jenisdiskon": "m_jenisdiskon/m_jenisdiskon/1", "katalog-katalog": "katalog/katalog/1", "m_kasir-m_kasir": "m_kasir/m_kasir/1", "m_kategori-m_kategori": "m_kategori/m_kategori/1", "m_pembayaran-m_pembayaran": "m_pembayaran/m_pembayaran/1", "m_produk-m_produk": "m_produk/m_produk/1", "m_produkdetail-m_produkdetail": "m_produkdetail/m_produkdetail/1", "m_armada-m_armada": "m_armada/m_armada/1", "m_akun-m_akun": "m_akun/m_akun/1", "m_gudang-m_gudang": "m_gudang/m_gudang/1", "m_toko-m_toko": "m_toko/m_toko/1", "m_penjualan-m_penjualan": "m_penjualan/m_penjualan/1", "m_pembelian-m_pembelian": "m_pembelian/m_pembelian/1", "m_pengiriman-m_pengiriman": "m_pengiriman/m_pengiriman/1", "m_penerimaan-m_penerimaan": "m_penerimaan/m_penerimaan/1", "m_retur-m_retur": "m_retur/m_retur/1", "m_mutasi-m_mutasi": "m_mutasi/m_mutasi/1", "m_jurnal-m_jurnal": "m_jurnal/m_jurnal/1", "lap-bulanan": "lap/bulanan/semua", "lap-pelanggan": "lap/pelanggan/semua", "lap-pembelian": "lap/pembelian/semua", "lap-stok": "lap/stok/1", "lap-jurnal": "lap/jurnal/1", "lap-nersal": "lap/nersal/semua", "lap-jenisakun": "lap/jenisakun/1", "lap-diskonjual": "lap/diskonjual/1", "lap-diskonbeli": "lap/diskonbeli/1", "lap-metodebayar": "lap/metodebayar/1", "lap-distribusi": "lap/distribusi/semua", "lap-kasirbulan": "lap/kasirbulan/semua" },
   "nav": [
     {"id":1,"parent_id":0,"slot":1,"nama":"Beranda","singkat":"Beranda","deskripsi":"","url":"beranda","ikon":"house"},
     {"id":2,"parent_id":0,"slot":2,"nama":"Dashboard","singkat":"Dashboard","deskripsi":"Ringkasan data","url":"dashboard","ikon":"menu"},
@@ -238,6 +305,9 @@ var menuData = {
     {"id":38,"parent_id":20,"nama":"Pembayaran per Metode","singkat":"Metode Bayar","deskripsi":"Total pembayaran per metode","url":"lap-metodebayar","ikon":""},
     {"id":43,"parent_id":20,"nama":"Kegiatan Kasir per Bulan","singkat":"Kasir","deskripsi":"Kegiatan dan omzet kasir per bulan","url":"lap-kasirbulan","ikon":""},
     {"id":24,"parent_id":20,"nama":"Stok per Gudang","singkat":"Stok","deskripsi":"Stok tiap gudang","url":"lap-stok","ikon":""},
+    {"id": 47, "parent_id": 3, "nama": "Pengguna", "singkat": "Pengguna", "deskripsi": "", "url": "m_pengguna-m_pengguna", "ikon": ""},
+    {"id": 48, "parent_id": 0, "nama": "Unduhan", "singkat": "Unduhan", "deskripsi": "", "url": "", "ikon": "struk", "slot": 4},
+    {"id": 49, "parent_id": 48, "nama": "Berkas Unduhan", "singkat": "Berkas Unduhan", "deskripsi": "", "url": "m_unduhan-m_unduhan", "ikon": ""},
     {"id":26,"parent_id":0,"slot":5,"nama":"Profil","singkat":"Profil","deskripsi":"Akun dan hak akses","url":"profil","ikon":"person"}
   ]
 };
