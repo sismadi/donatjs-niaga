@@ -6,14 +6,14 @@
 //         distribusi: pengiriman (keluar) <- pengiriman_item; penerimaan (masuk) -> pembelian, gudang, <- penerimaan_item.
 //         retur: retur (jual atau beli) <- retur_item. mutasi: perpindahan barang dari gudang ke gudang atau toko <- mutasi_item.
 //         lokasi: gudang <- stok_gudang (-> produk), toko <- stok_toko (-> produk); stok tampil sebagai tab di halaman gudang dan toko.
-var datasetVersi = "2026-12-24k";
+var datasetVersi = "2026-12-25f";
 
 var dataset = {
   // akun login; sandi demo ada di config.js (appAkses.akunDemo)
-  pengguna: _T("nama|email|peran:option:pelanggan,petugas,admin", [
-    ["Admin Niaga", "admin@contoh.id", "admin"],
-    ["Petugas Toko", "petugas@contoh.id", "petugas"],
-    ["Toko Makmur", "pelanggan@contoh.id", "pelanggan"]]),
+  pengguna: _T("nama|email|peran:option:pelanggan,petugas,admin|slug|bio:textarea|profil:option:Privat,Publik|email_publik|telepon|website|instagram|facebook|x|linkedin|youtube|tiktok|github|terima_pesan:option:Ya,Tidak", [
+    ["Admin Niaga", "admin@contoh.id", "admin", "admin-niaga", "Pengelola Niaga.", "Privat", "", "", "", "", "", "", "", "", "", "", "Ya"],
+    ["Petugas Toko", "petugas@contoh.id", "petugas", "petugas-toko", "Petugas penjualan.", "Publik", "", "", "", "", "", "", "", "", "", "", "Ya"],
+    ["Toko Makmur", "pelanggan@contoh.id", "pelanggan", "toko-makmur", "Pelanggan.", "Privat", "", "", "", "", "", "", "", "", "", "", "Ya"]]),
   // master
   // macam-macam diskon (acuan): Persen = tarif dalam persen, Nominal = potongan rupiah. Nilai rupiah yang dipakai diisi di tab diskon pada faktur atau pembelian.
   jenis_diskon: _T("kode|nama|kelompok:option:Penjualan,Pembelian|tipe:option:Persen,Nominal|nilai:number|keterangan|status:option:Aktif,Nonaktif", [
@@ -156,5 +156,8 @@ var dataset = {
     {"id": 2, "nama": "Panduan Petugas", "jenis": "Panduan", "berkas": "unduhan/panduan-petugas.html", "keterangan": "Kasir, jual, beli, dan distribusi."},
     {"id": 3, "nama": "Panduan Pelanggan", "jenis": "Panduan", "berkas": "unduhan/panduan-pelanggan.html", "keterangan": "Masuk dan melihat faktur sendiri."},
     {"id": 4, "nama": "Templat Daftar Produk", "jenis": "Template", "berkas": "unduhan/templat-produk.csv", "keterangan": "CSV untuk menyusun daftar produk."}
-  ]}
+  ]},
+
+  pesan: _T("pengirim_id:ref:pengguna|penerima_id:ref:pengguna|nama|isi:textarea|tgl:date|jam|status:option:Belum dibaca,Dibaca", [
+    [2, 3, "Selamat datang", "Silakan hubungi kami lewat pesan bila ada pertanyaan tentang faktur.", "2026-12-25", "09:00", "Belum dibaca"]])
 };

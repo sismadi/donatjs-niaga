@@ -60,9 +60,9 @@
         });
     };
 
-    // keluar dari akademi sekaligus keluar dari SSO (hanya bila sesinya ada)
+    // keluar sekaligus mengakhiri sesi SSO, lalu kembali ke aplikasi ini
     auth.logout = function() {
         auth.db.del('auth_session');
-        location.assign(S.server + '?logout');
+        location.assign(S.server + '?logout=' + encodeURIComponent(S.slug));
     };
 })();

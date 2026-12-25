@@ -16,6 +16,7 @@ var appInfo = {
     "kota": "Bandung",
     "alamat": ["Jl. Contoh No. 1, Bandung", "Telp 022-0000-0000 | niaga@example.com"]
   },
+  "warna": {"Belum dibaca": "#e08a1e", "Dibaca": "#8a8f98"},
   "profil": {"nama": "Tamu", "jabatan": "", "peran": "Tamu", "unit": "Usaha Niaga Contoh", "email": "", "telepon": "", "bio": ""}
 };
 
@@ -74,6 +75,7 @@ var appAkses = {
     "m_pengiriman-m_pengiriman",
     "m_penerimaan-m_penerimaan",
     "m_mutasi-m_mutasi",
+    "pesan",
     "m_unduhan-m_unduhan"
    ]
   },
@@ -83,6 +85,7 @@ var appAkses = {
     "dashboard",
     "profil",
     "m_penjualan-m_penjualan",
+    "pesan",
     "m_unduhan-m_unduhan"
    ],
    "lihat": {
@@ -94,6 +97,25 @@ var appAkses = {
 
 // SSO uji coba (sso-klien.js). Hapus baris script sso-klien.js di index.html untuk kembali ke login lokal.
 var appSso = {"server": "https://sso.donat.id/", "slug": "niaga", "app": "NIAGA", "peranDitolak": ["admin"]};
+
+// profil publik, kontak, dan izin pesan: sama dengan DonatJS Learn (komponen auth.js dan pesan.js)
+var profilPublik = {
+  "slug": "slug", "status": "profil", "terbuka": "Publik", "tertutup": "Privat", "bio": "bio", "tampil": ["bio"], "peserta": "id",
+  "pesan": "terima_pesan",
+  "kontak": [
+    {"k": "email_publik", "label": "Email kontak", "jenis": "email", "contoh": "nama@domain.com"},
+    {"k": "telepon", "label": "Telepon / WhatsApp", "jenis": "telepon", "contoh": "0812 3456 7890"},
+    {"k": "website", "label": "Website", "jenis": "url", "contoh": "https://situsanda.com"},
+    {"k": "instagram", "label": "Instagram", "jenis": "sosial", "basis": "https://instagram.com/", "contoh": "username atau tautan"},
+    {"k": "facebook", "label": "Facebook", "jenis": "sosial", "basis": "https://facebook.com/", "contoh": "username atau tautan"},
+    {"k": "x", "label": "X (Twitter)", "jenis": "sosial", "basis": "https://x.com/", "contoh": "username atau tautan"},
+    {"k": "linkedin", "label": "LinkedIn", "jenis": "sosial", "basis": "https://linkedin.com/in/", "contoh": "username atau tautan"},
+    {"k": "youtube", "label": "YouTube", "jenis": "sosial", "basis": "https://youtube.com/@", "contoh": "nama kanal atau tautan"},
+    {"k": "tiktok", "label": "TikTok", "jenis": "sosial", "basis": "https://tiktok.com/@", "contoh": "username atau tautan"},
+    {"k": "github", "label": "GitHub", "jenis": "sosial", "basis": "https://github.com/", "contoh": "username atau tautan"}
+  ],
+  "rincian": {}
+};
 
 var appModul = {
   "m_pengguna": {"tb":"pengguna","judul":"Pengguna","sub":"Akun dan peran","cols":["nama","email","peran"]},
@@ -266,7 +288,7 @@ var appAksen = {
 appAksen.warna = appAksenPalet[appBeranda.tema.palet] || {};
 
 var menuData = {
-  "rute": { "beranda": "beranda/beranda/1", "dashboard": "beranda/dashboard/1", "profil": "beranda/profil/1", "m_kontak-m_kontak": "m_kontak/m_kontak/1", "m_pengguna-m_pengguna": "m_pengguna/m_pengguna/1", "m_unduhan-m_unduhan": "m_unduhan/m_unduhan/1", "m_jenisdiskon-m_jenisdiskon": "m_jenisdiskon/m_jenisdiskon/1", "katalog-katalog": "katalog/katalog/1", "m_kasir-m_kasir": "m_kasir/m_kasir/1", "m_kategori-m_kategori": "m_kategori/m_kategori/1", "m_pembayaran-m_pembayaran": "m_pembayaran/m_pembayaran/1", "m_produk-m_produk": "m_produk/m_produk/1", "m_produkdetail-m_produkdetail": "m_produkdetail/m_produkdetail/1", "m_armada-m_armada": "m_armada/m_armada/1", "m_akun-m_akun": "m_akun/m_akun/1", "m_gudang-m_gudang": "m_gudang/m_gudang/1", "m_toko-m_toko": "m_toko/m_toko/1", "m_penjualan-m_penjualan": "m_penjualan/m_penjualan/1", "m_pembelian-m_pembelian": "m_pembelian/m_pembelian/1", "m_pengiriman-m_pengiriman": "m_pengiriman/m_pengiriman/1", "m_penerimaan-m_penerimaan": "m_penerimaan/m_penerimaan/1", "m_retur-m_retur": "m_retur/m_retur/1", "m_mutasi-m_mutasi": "m_mutasi/m_mutasi/1", "m_jurnal-m_jurnal": "m_jurnal/m_jurnal/1", "lap-bulanan": "lap/bulanan/semua", "lap-pelanggan": "lap/pelanggan/semua", "lap-pembelian": "lap/pembelian/semua", "lap-stok": "lap/stok/1", "lap-jurnal": "lap/jurnal/1", "lap-nersal": "lap/nersal/semua", "lap-jenisakun": "lap/jenisakun/1", "lap-diskonjual": "lap/diskonjual/1", "lap-diskonbeli": "lap/diskonbeli/1", "lap-metodebayar": "lap/metodebayar/1", "lap-distribusi": "lap/distribusi/semua", "lap-kasirbulan": "lap/kasirbulan/semua" },
+  "rute": { "pesan": "pesan/kotak/masuk", "beranda": "beranda/beranda/1", "dashboard": "beranda/dashboard/1", "profil": "beranda/profil/1", "m_kontak-m_kontak": "m_kontak/m_kontak/1", "m_pengguna-m_pengguna": "m_pengguna/m_pengguna/1", "m_unduhan-m_unduhan": "m_unduhan/m_unduhan/1", "m_jenisdiskon-m_jenisdiskon": "m_jenisdiskon/m_jenisdiskon/1", "katalog-katalog": "katalog/katalog/1", "m_kasir-m_kasir": "m_kasir/m_kasir/1", "m_kategori-m_kategori": "m_kategori/m_kategori/1", "m_pembayaran-m_pembayaran": "m_pembayaran/m_pembayaran/1", "m_produk-m_produk": "m_produk/m_produk/1", "m_produkdetail-m_produkdetail": "m_produkdetail/m_produkdetail/1", "m_armada-m_armada": "m_armada/m_armada/1", "m_akun-m_akun": "m_akun/m_akun/1", "m_gudang-m_gudang": "m_gudang/m_gudang/1", "m_toko-m_toko": "m_toko/m_toko/1", "m_penjualan-m_penjualan": "m_penjualan/m_penjualan/1", "m_pembelian-m_pembelian": "m_pembelian/m_pembelian/1", "m_pengiriman-m_pengiriman": "m_pengiriman/m_pengiriman/1", "m_penerimaan-m_penerimaan": "m_penerimaan/m_penerimaan/1", "m_retur-m_retur": "m_retur/m_retur/1", "m_mutasi-m_mutasi": "m_mutasi/m_mutasi/1", "m_jurnal-m_jurnal": "m_jurnal/m_jurnal/1", "lap-bulanan": "lap/bulanan/semua", "lap-pelanggan": "lap/pelanggan/semua", "lap-pembelian": "lap/pembelian/semua", "lap-stok": "lap/stok/1", "lap-jurnal": "lap/jurnal/1", "lap-nersal": "lap/nersal/semua", "lap-jenisakun": "lap/jenisakun/1", "lap-diskonjual": "lap/diskonjual/1", "lap-diskonbeli": "lap/diskonbeli/1", "lap-metodebayar": "lap/metodebayar/1", "lap-distribusi": "lap/distribusi/semua", "lap-kasirbulan": "lap/kasirbulan/semua" },
   "nav": [
     {"id":1,"parent_id":0,"slot":1,"nama":"Beranda","singkat":"Beranda","deskripsi":"","url":"beranda","ikon":"house"},
     {"id":2,"parent_id":0,"slot":2,"nama":"Dashboard","singkat":"Dashboard","deskripsi":"Ringkasan data","url":"dashboard","ikon":"menu"},
@@ -311,6 +333,7 @@ var menuData = {
     {"id": 47, "parent_id": 3, "nama": "Pengguna", "singkat": "Pengguna", "deskripsi": "", "url": "m_pengguna-m_pengguna", "ikon": ""},
     {"id": 48, "parent_id": 0, "nama": "Unduhan", "singkat": "Unduhan", "deskripsi": "", "url": "", "ikon": "struk", "slot": 4},
     {"id": 49, "parent_id": 48, "nama": "Berkas Unduhan", "singkat": "Berkas Unduhan", "deskripsi": "", "url": "m_unduhan-m_unduhan", "ikon": ""},
+    {"id":60,"parent_id":0,"slot":4,"nama":"Pesan","singkat":"Pesan","deskripsi":"Pesan internal","url":"pesan","ikon":"envelope"},
     {"id":26,"parent_id":0,"slot":5,"nama":"Profil","singkat":"Profil","deskripsi":"Akun dan hak akses","url":"profil","ikon":"person"}
   ]
 };
