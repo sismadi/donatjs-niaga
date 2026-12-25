@@ -95,7 +95,7 @@ var appAkses = {
  }
 };
 
-// SSO uji coba (sso-klien.js). Hapus baris script sso-klien.js di index.html untuk kembali ke login lokal.
+// SSO uji coba (auth.js kit). Hapus appSso untuk kembali ke login lokal.
 var appSso = {"server": "https://sso.donat.id/", "slug": "niaga", "app": "NIAGA", "peranDitolak": ["admin"]};
 
 // profil publik, kontak, dan izin pesan: sama dengan DonatJS Learn (komponen auth.js dan pesan.js)
