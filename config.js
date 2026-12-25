@@ -92,6 +92,9 @@ var appAkses = {
  }
 };
 
+// SSO uji coba (sso-klien.js). Hapus baris script sso-klien.js di index.html untuk kembali ke login lokal.
+var appSso = {"server": "https://sso.donat.id/", "slug": "niaga", "app": "NIAGA", "peranDitolak": ["admin"]};
+
 var appModul = {
   "m_pengguna": {"tb":"pengguna","judul":"Pengguna","sub":"Akun dan peran","cols":["nama","email","peran"]},
   "m_unduhan": {"tb":"unduhan","judul":"Unduhan","sub":"Panduan dan templat","cols":["nama","jenis","berkas","keterangan"],"kartu":{"berkas":"berkas","teks":"keterangan","kelompok":"jenis","kelola":["admin"]}},
